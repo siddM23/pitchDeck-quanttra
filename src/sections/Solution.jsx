@@ -55,15 +55,15 @@ const SolutionSection = () => {
                 <div className="grid-2" style={{ maxWidth: '1000px', margin: '0 auto 2rem' }}>
                     <FeatureBox
                         icon={Zap}
-                        title="Instant Signal Generation"
-                        desc="Algorithms process 5000+ data points per second to identify high-probability setups in real-time."
+                        title="Frontier AI Analysis"
+                        desc="Frontier AI models like hierarchical reasoning models to generate Analyst type reports for individual stocks and indices."
                         index={0}
                         isInView={isInView}
                     />
                     <FeatureBox
                         icon={Layers}
-                        title="Derivative Deep-Dive"
-                        desc="Visualized Option Greeks and Open Interest with AI agentic workflows that make complex data intuitive instantly."
+                        title="AI Chat Tab"
+                        desc="Allows for constructing complex derivative strategies written in natural language and executing trades from chat and voice."
                         index={1}
                         isInView={isInView}
                     />

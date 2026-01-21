@@ -84,7 +84,7 @@ const GTMSection = () => {
                     />
                     <StrategyBox
                         icon={Rocket}
-                        title="free End of market day nifty / bank nifty analysis"
+                        title="Free End of market day Nifty / Bank Nifty analysis"
                         desc="Powerful, free End of Day (EOD) scanner to capture leads and demonstrate platform value, upselling to real-time features."
                         index={3}
                         isInView={isInView}

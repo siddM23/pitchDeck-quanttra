@@ -2,17 +2,18 @@ import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { X, Check } from 'lucide-react';
 
-const ComparisonRow = ({ feature, legacy, modern, index, isInView }) => (
+const ComparisonRow = ({ feature, legacy, modern, index, isInView, isMobile }) => (
     <motion.div
         initial={{ opacity: 0, x: -40 }}
         animate={isInView ? { opacity: 1, x: 0 } : {}}
         transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
         style={{
             display: 'grid',
-            gridTemplateColumns: '1.5fr 1fr 1fr',
+            gridTemplateColumns: isMobile ? '1fr' : '1.5fr 1fr 1fr',
             padding: '1.25rem 0',
             borderBottom: '1px solid rgba(255,255,255,0.05)',
-            alignItems: 'center'
+            alignItems: isMobile ? 'flex-start' : 'center',
+            gap: isMobile ? '0.5rem' : '0'
         }}
     >
         <div style={{ fontSize: '1rem', fontWeight: 500, color: 'var(--text-secondary)' }}>{feature}</div>
@@ -38,8 +39,16 @@ const ComparisonRow = ({ feature, legacy, modern, index, isInView }) => (
 );
 
 const AlternativesSection = () => {
+    const [isMobile, setIsMobile] = React.useState(false);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+    React.useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     return (
         <section id="alternatives" className="section">
@@ -76,24 +85,26 @@ const AlternativesSection = () => {
                     initial={{ y: 50, opacity: 0, scale: 0.95 }}
                     animate={isInView ? { y: 0, opacity: 1, scale: 1 } : {}}
                     transition={{ delay: 0.3, type: 'spring' }}
-                    style={{ padding: '2rem', maxWidth: '900px', width: '100%', flex: 1, display: 'flex', flexDirection: 'column' }}
+                    style={{ padding: isMobile ? '1.5rem' : '2rem', maxWidth: '900px', width: '100%', flex: isMobile ? 'none' : 1, display: 'flex', flexDirection: 'column' }}
                 >
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: '1.5fr 1fr 1fr',
-                        marginBottom: '1rem',
-                        paddingBottom: '0.75rem',
-                        borderBottom: '1px solid rgba(255,255,255,0.1)'
-                    }}>
-                        <div></div>
-                        <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)' }}>Existing Tools</div>
-                        <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--accent-primary)', fontWeight: 700 }}>QUANTTRA</div>
-                    </div>
+                    {!isMobile && (
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: '1.5fr 1fr 1fr',
+                            marginBottom: '1rem',
+                            paddingBottom: '0.75rem',
+                            borderBottom: '1px solid rgba(255,255,255,0.1)'
+                        }}>
+                            <div></div>
+                            <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--text-secondary)' }}>Existing Tools</div>
+                            <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--accent-primary)', fontWeight: 700 }}>QUANTTRA</div>
+                        </div>
+                    )}
 
-                    <ComparisonRow feature="Portfolio Relevance" legacy="Generic Market Tools" modern="Institutional-Grade Intelligence" index={0} isInView={isInView} />
-                    <ComparisonRow feature="Analytics Depth" legacy="Lagging Visual Indicators" modern="Predictive Probabilistic Models" index={1} isInView={isInView} />
-                    <ComparisonRow feature="Actionability" legacy="Cognitive Overload" modern="Actionable Decision Intelligence" index={2} isInView={isInView} />
-                    <ComparisonRow feature="User Experience" legacy="Legacy Complexity" modern="Workflow-Optimized Interface" index={3} isInView={isInView} />
+                    <ComparisonRow isMobile={isMobile} feature="Portfolio Relevance" legacy="Generic Market Tools" modern="Institutional-Grade tooling for User portfolio" index={0} isInView={isInView} />
+                    <ComparisonRow isMobile={isMobile} feature="Analytics Depth" legacy="Lagging Visual Indicators" modern="Predictive Probabilistic Models" index={1} isInView={isInView} />
+                    <ComparisonRow isMobile={isMobile} feature="Actionability" legacy="Cognitive Overload" modern="Actionable Decision Intelligence" index={2} isInView={isInView} />
+                    <ComparisonRow isMobile={isMobile} feature="User Experience" legacy="Legacy Complexity" modern="Workflow-Optimized Interface" index={3} isInView={isInView} />
 
                 </motion.div>
 

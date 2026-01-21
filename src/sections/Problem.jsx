@@ -99,8 +99,16 @@ const ConnectorArrow = ({ index, isInView }) => (
 );
 
 const ProblemSection = () => {
+    const [isMobile, setIsMobile] = React.useState(false);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-150px" });
+
+    React.useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     return (
         <section id="problem" className="section" style={{
@@ -140,13 +148,13 @@ const ProblemSection = () => {
                 {/* Causal Flow */}
                 <div style={{
                     display: 'grid',
-                    gridTemplateColumns: '1fr auto 1fr auto 1fr auto 1fr',
-                    gap: '1.5rem',
+                    gridTemplateColumns: isMobile ? '1fr' : '1fr auto 1fr auto 1fr auto 1fr',
+                    gap: isMobile ? '3rem' : '1.5rem',
                     maxWidth: '1400px',
                     margin: '0 auto',
-                    alignItems: 'stretch',
+                    alignItems: isMobile ? 'center' : 'stretch',
                     width: '100%',
-                    padding: '0 2rem'
+                    padding: isMobile ? '0 1rem' : '0 2rem'
                 }}>
                     {/* Column 1: Root Cause */}
                     <CausalColumn
@@ -158,7 +166,7 @@ const ProblemSection = () => {
                         isInView={isInView}
                     />
 
-                    <ConnectorArrow index={0} isInView={isInView} />
+                    {!isMobile && <ConnectorArrow index={0} isInView={isInView} />}
 
                     {/* Column 2: Execution Constraint */}
                     <CausalColumn
@@ -170,7 +178,7 @@ const ProblemSection = () => {
                         isInView={isInView}
                     />
 
-                    <ConnectorArrow index={1} isInView={isInView} />
+                    {!isMobile && <ConnectorArrow index={1} isInView={isInView} />}
 
                     {/* Column 3: Model Limitation */}
                     <CausalColumn
@@ -182,7 +190,7 @@ const ProblemSection = () => {
                         isInView={isInView}
                     />
 
-                    <ConnectorArrow index={2} isInView={isInView} />
+                    {!isMobile && <ConnectorArrow index={2} isInView={isInView} />}
 
                     {/* Column 4: Observed Outcome */}
                     <CausalColumn

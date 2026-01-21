@@ -38,8 +38,16 @@ const MockChart = () => (
 );
 
 const ProductSection = () => {
+    const [isMobile, setIsMobile] = React.useState(false);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+    React.useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     return (
         <section id="product" className="section" style={{ background: 'linear-gradient(180deg, #030014 0%, #0c0a20 100%)' }}>
@@ -73,23 +81,36 @@ const ProductSection = () => {
                         border: '1px solid #334155',
                         boxShadow: '0 30px 80px -20px rgba(0,0,0,0.6)',
                         display: 'grid',
-                        gridTemplateColumns: '180px 1fr 220px',
-                        gridTemplateRows: '50px 1fr',
+                        gridTemplateColumns: isMobile ? '1fr' : '180px 1fr 220px',
+                        gridTemplateRows: isMobile ? 'auto' : '50px 1fr',
                         overflow: 'hidden',
-                        flex: 1,
-                        maxHeight: 'calc(100vh - 200px)'
+                        flex: isMobile ? 'none' : 1,
+                        maxHeight: isMobile ? 'none' : 'calc(100vh - 200px)',
+                        marginBottom: isMobile ? '2rem' : '0'
                     }}
                 >
                     {/* Header */}
-                    <div style={{ gridColumn: '1 / -1', borderBottom: '1px solid #1E293B', display: 'flex', alignItems: 'center', padding: '0 1.25rem', gap: '1.5rem', background: '#0F172A' }}>
-                        <div style={{ fontWeight: 800, fontSize: '1rem', color: '#fff' }}>QUANTTRA</div>
-                        <div style={{ display: 'flex', gap: '1.25rem', fontSize: '0.8rem', color: '#94A3B8' }}>
+                    <div style={{
+                        gridColumn: '1 / -1',
+                        borderBottom: '1px solid #1E293B',
+                        display: 'flex',
+                        alignItems: 'center',
+                        padding: '0 1.25rem',
+                        gap: isMobile ? '0.75rem' : '1.5rem',
+                        background: '#0F172A',
+                        height: '50px'
+                    }}>
+                        <div style={{ fontWeight: 800, fontSize: isMobile ? '0.8rem' : '1rem', color: '#fff' }}>QUANTTRA</div>
+                        <div style={{ display: 'flex', gap: isMobile ? '0.75rem' : '1.5rem', fontSize: isMobile ? '0.7rem' : '0.8rem', color: '#94A3B8' }}>
                             <span style={{ color: '#fff' }}>Dashboard</span>
-                            <span>Markets</span>
-                            <span>Scanner</span>
-                            <span>Backtest</span>
+                            {!isMobile && (
+                                <>
+                                    <span>Markets</span>
+                                    <span>Scanner</span>
+                                </>
+                            )}
                         </div>
-                        <div style={{ marginLeft: 'auto', width: '32px', height: '32px', borderRadius: '50%', background: '#334155' }}></div>
+                        <div style={{ marginLeft: 'auto', width: '24px', height: '24px', borderRadius: '50%', background: '#334155' }}></div>
                     </div>
 
                     {/* Sidebar */}

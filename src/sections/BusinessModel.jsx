@@ -69,8 +69,16 @@ const PricingTier = ({ tier, price, range, features, recommended, index, isInVie
 );
 
 const BusinessModelSection = () => {
+    const [isMobile, setIsMobile] = React.useState(false);
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+    React.useEffect(() => {
+        const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
 
     return (
         <section id="business" className="section animated-gradient-bg">
@@ -102,7 +110,16 @@ const BusinessModelSection = () => {
                     </motion.p>
                 </div>
 
-                <div style={{ display: 'flex', gap: '2rem', maxWidth: '800px', width: '100%', alignItems: 'stretch', flex: 1, alignContent: 'center' }}>
+                <div style={{
+                    display: 'flex',
+                    flexDirection: isMobile ? 'column' : 'row',
+                    gap: isMobile ? '2.5rem' : '2rem',
+                    maxWidth: isMobile ? '400px' : '800px',
+                    width: '100%',
+                    alignItems: 'stretch',
+                    flex: isMobile ? 'none' : 1,
+                    alignContent: 'center'
+                }}>
                     <PricingTier
                         tier="Starter"
                         price="500"
@@ -123,21 +140,7 @@ const BusinessModelSection = () => {
                     />
                 </div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 1 }}
-                    style={{ display: 'flex', justifyContent: 'center', gap: '4rem', marginTop: '2rem' }}
-                >
-                    <div style={{ textAlign: 'center' }}>
-                        <div className="stat-number" style={{ color: 'var(--accent-primary)' }}>95%</div>
-                        <div className="stat-label">Gross Margin</div>
-                    </div>
-                    <div style={{ textAlign: 'center' }}>
-                        <div className="stat-number" style={{ color: '#fff' }}>₹12k</div>
-                        <div className="stat-label">Projected ARPU</div>
-                    </div>
-                </motion.div>
+
             </div>
         </section>
     );
