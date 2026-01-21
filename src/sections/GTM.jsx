@@ -64,28 +64,28 @@ const GTMSection = () => {
                     <StrategyBox
                         icon={Youtube}
                         title="Content Dominance"
-                        desc="Establish authority via 'Quanttra Academy': High-quality YouTube tutorials on Option Greeks, Volatility, and System Design."
+                        desc="Deep focus on viral short-form content for news, strategies, and conversations with successful traders, creating original content around the platform."
                         index={0}
                         isInView={isInView}
                     />
                     <StrategyBox
                         icon={Users}
                         title="Influencer Partnerships"
-                        desc="Partner with verifiable, high-integrity Fintwit educators (not tipsters) to demo the platform's analytical depth."
+                        desc="Partnering with influencers and trading communities to reach larger cohorts of traders and investors, while gaining real-time core user feedback."
                         index={1}
                         isInView={isInView}
                     />
                     <StrategyBox
                         icon={Share2}
-                        title="Viral Loops"
-                        desc="One-click strategy sharing. Users share their P&L screenshots with Quanttra watermarks, driving organic curiosity."
+                        title="Community Trust"
+                        desc="One-click strategy sharing and P&L verification with Quanttra watermarks to drive organic curiosity and trust."
                         index={2}
                         isInView={isInView}
                     />
                     <StrategyBox
                         icon={Rocket}
-                        title="Freemium Scanner"
-                        desc="Offer a powerful, free EOD (End of Day) scanner to capture leads, then upsell Real-Time data features."
+                        title="free End of market day nifty / bank nifty analysis"
+                        desc="Powerful, free End of Day (EOD) scanner to capture leads and demonstrate platform value, upselling to real-time features."
                         index={3}
                         isInView={isInView}
                     />

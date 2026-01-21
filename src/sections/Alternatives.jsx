@@ -90,7 +90,7 @@ const AlternativesSection = () => {
                         <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: 'var(--accent-primary)', fontWeight: 700 }}>QUANTTRA</div>
                     </div>
 
-                    <ComparisonRow feature="Data Latency" legacy="High-Latency Batching" modern="Live Event-Driven Streams" index={0} isInView={isInView} />
+                    <ComparisonRow feature="Portfolio Relevance" legacy="Generic Market Tools" modern="Institutional-Grade Intelligence" index={0} isInView={isInView} />
                     <ComparisonRow feature="Analytics Depth" legacy="Lagging Visual Indicators" modern="Predictive Probabilistic Models" index={1} isInView={isInView} />
                     <ComparisonRow feature="Actionability" legacy="Cognitive Overload" modern="Actionable Decision Intelligence" index={2} isInView={isInView} />
                     <ComparisonRow feature="User Experience" legacy="Legacy Complexity" modern="Workflow-Optimized Interface" index={3} isInView={isInView} />
